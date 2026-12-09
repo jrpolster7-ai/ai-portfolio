@@ -1,0 +1,12 @@
+<article class="exp-item">
+  <div class="d-flex flex-column flex-sm-row justify-content-between gap-1">
+    <h3 class="h6 mb-0">{{ item.organization }}</h3>
+    {% if item.dates %}<span class="exp-dates">{{ item.dates }}</span>{% endif %}
+  </div>
+  {% if item.role %}<p class="exp-role mb-1">{{ item.role }}{% if item.location %} · {{ item.location }}{% endif %}</p>{% endif %}
+  {% if item.bullet_list %}
+    <ul class="exp-bullets">
+      {% for bullet in item.bullet_list %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</article>

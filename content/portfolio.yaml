@@ -1,0 +1,403 @@
+# ============================================================
+# SOURCE OF TRUTH for all portfolio content.
+# Load it into the database with:  python manage.py seed_portfolio
+# Safe to run many times. Edit this file, not the admin, so the
+# content survives redeploys.
+#
+# Any text starting with "TODO:" shows as a yellow placeholder
+# on the site. Search this file for "TODO" to find every gap.
+# ============================================================
+
+projects:
+  - slug: chatbot
+    title: Chatbot Project
+    display_order: 1
+    category: conversational-ai
+    summary: "A Chatbase chatbot trained on my Fall 2026 syllabi and course calendars that answers questions about my classes, assignments, and due dates."
+    description: ""
+    business_problem: |
+      Every class has its own syllabus and calendar, so keeping track of what's due and when means digging through several long documents. It's easy to miss a deadline or misread a policy.
+
+      This chatbot puts all of that information in one place and answers in plain language. Businesses face the same problem with employee handbooks, policies, and procedures, and a chatbot trained on their own documents can give staff quick, accurate answers.
+    tools_used: |
+      Chatbase
+      Course syllabi and calendars (training data)
+    key_features: |
+      Trained on the syllabus and course calendar for each of my Fall 2026 classes
+      Answers questions about upcoming assignments, due dates, and class policies
+      Custom bot instructions that keep answers focused on my courses
+      Tested to make sure it answers only from my documents instead of making things up
+      Live chat bubble on this page so visitors can try it
+    my_role: |
+      I built the chatbot on my own in Chatbase. I gathered and uploaded the syllabus and course calendar for each class, wrote the bot's instructions, and tested it with real questions about my semester.
+    challenges: |
+      The hardest part was making sure the chatbot never made up information. A wrong due date is worse than no answer, because a student might trust it and miss a deadline.
+
+      I tested it by asking about assignments whose due dates I already knew and checking its answers against my syllabi. When it got something wrong, I updated the bot's instructions to correct it, then asked again until its answers were consistently accurate.
+    lessons_learned: |
+      I learned how to build a chatbot and publish it on my own website, where it can answer people's basic questions. I also learned that a chatbot is only as reliable as the information it's given: uploading the right source documents and writing clear instructions is what keeps it from making things up.
+    image: img/projects/chatbot.png
+    image_alt: Screenshot of the Chatbase chatbot answering a question about upcoming assignments
+    github_url: ""
+    demo_url: ""
+
+  - slug: n8n-agent-workflow
+    title: n8n Agent Workflow Project
+    display_order: 2
+    category: automation
+    summary: "A multi-agent n8n workflow for a fictional handyman business that turns each new customer request into an itemized estimate with three proposed appointment times, emailed to the customer automatically."
+    description: ""
+    business_problem: |
+      Small service businesses lose time on every new request: reading what the customer needs, looking up prices, adding travel and rush fees, finding open appointment times, and writing a quote email. Slow responses can cost them the job.
+
+      For this assignment I created AceHandyMan, a fictional handyman company. Customers submit a Google Form, and this workflow handles everything after that in minutes. It still sends unclear or unusual requests to a person for review instead of guessing.
+    tools_used: |
+      n8n
+      OpenAI GPT-4o-mini
+      Google Forms
+      Google Sheets
+      Gmail
+      JavaScript (n8n Code nodes)
+    key_features: |
+      Starts automatically when a customer submits the Google Form and a new row is added to the Google Sheet
+      Intake Agent checks for missing information, validates the ZIP code, and matches the problem to the company's active service catalog
+      Requests that don't match a service or are missing details are emailed to the owner for review instead of guessed at
+      Pricing Agent looks up the base price, ZIP-code travel fee, and urgency fee from Google Sheets pricing tables
+      Code step calculates the total quote exactly, so the AI never does the math
+      Scheduling step builds 30-minute slots during business hours within the urgency window (24 hours for High, 48 for Medium, 3 to 4 days for Low)
+      Scheduling Agent picks the three slots closest to the customer's preferred time and flags conflicts for review
+      Communications Agent writes a clear, itemized estimate email that Gmail sends to the customer
+      Structured outputs for every agent, so each step receives data in the exact format it expects
+    my_role: |
+      My professor gave a deliberately open-ended assignment, so I designed the business, the customer form, the pricing tables, and the four-agent process myself. I worked with AI throughout the build: it wrote the code for the JavaScript steps, and I connected the agents, wrote and refined their instructions, tested the workflow with form submissions, and fixed problems as they came up.
+    challenges: |
+      The hardest part was getting the agents to work on the right customer request. At first the workflow kept reading the first row of the sheet instead of the newest one, so every run processed the same old request.
+
+      I reviewed the workflow step by step, found where it was choosing which row to read, and changed it manually so it picks up each new row the Google Form creates. After that, every new submission flowed through the full process correctly.
+    lessons_learned: |
+      I learned how to design a workflow where several AI agents each handle one job and pass their results to the next. I also learned how to keep a person in the loop: when an agent runs into a problem, like an unclear request or a scheduling conflict, it emails me with the details instead of guessing.
+    image: img/projects/n8n-agent-workflow.png
+    image_alt: Screenshot of the AceHandyMan workflow on the n8n canvas, showing the intake, pricing, scheduling, and communications agents
+    github_url: ""
+    demo_url: ""
+
+  - slug: langchain-agent
+    title: LangChain Agent Project
+    display_order: 3
+    category: automation
+    summary: "A chat-based AI agent that finds jobs and internships for a student and saves new listings straight to a Google Sheet."
+    description: ""
+    business_problem: |
+      Searching job boards by hand takes a long time, and the results are often unclear and scattered across many sites. Students end up repeating the same searches and copying listings into their own notes.
+
+      This agent turns that into a short conversation: say what role you want and where, and it searches live listings and builds an organized spreadsheet you can sort, filter, and come back to.
+    tools_used: |
+      Python
+      LangChain and LangGraph
+      OpenAI GPT-4o-mini
+      Adzuna Jobs API
+      Google Sheets API (gspread)
+      Google Cloud OAuth
+    key_features: |
+      Conversational agent that asks for the role and location if either is missing
+      Searches live US job listings through the Adzuna API, adding "intern" for internship searches
+      Saves each job's details, including the title, location, salary, link, and description, to a Google Sheet
+      Creates the sheet automatically if it doesn't exist and skips jobs already saved
+      Remembers the conversation, so follow-up requests build on earlier answers
+      Keeps API keys out of the code in a separate .env file
+    my_role: |
+      I built this agent for a class assignment. My instructor guided what the agent should include, and I wrote and connected the pieces: the LangChain agent, the job search tool, and the Google Sheets output. When I hit errors, I troubleshot them with AI tools until the agent worked end to end.
+    challenges: |
+      Getting Google sign-in working was the hardest part. The agent needed permission to create and edit a sheet in my Google Drive, which meant setting up a Google Cloud project, enabling the Sheets and Drive APIs, configuring the OAuth consent screen, and creating the right kind of credentials.
+
+      Nothing worked on the first try. I kept testing different approaches and stayed persistent until the sign-in flow worked and the agent could write to the sheet.
+    lessons_learned: |
+      I learned how to securely connect an AI agent to my own Google account, from creating API credentials to granting the agent permission to work in my Drive. I also learned how an agent decides when to call a tool and turns a plain-language request into a real action.
+
+      Most of all, I learned to be persistent when working with AI. When something broke, I kept testing, reading the errors, and trying new approaches until it worked.
+    image: img/projects/langchain-agent.png
+    image_alt: Screenshot of the LangChain job search agent and the Google Sheet it fills in
+    github_url: ""
+    demo_url: ""
+
+  - slug: google-ai-studio-media
+    title: Google AI Studio Media Project
+    display_order: 4
+    category: generative-media
+    summary: "\"Fateful Night in Foster,\" a realistic AI-generated movie trailer featuring real people, created as a group project with Google Gemini and edited in Descript and Canva."
+    description: ""
+    business_problem: |
+      Video is one of the most effective ways to market a product or tell a story, but filming a professional trailer or ad usually takes actors, locations, equipment, and an editing team.
+
+      This project shows how generative AI can produce realistic promotional video from photos and written direction instead. The assignment came with a long list of requirements: the trailer had to feature real people and look realistic, the same standard a business would expect from marketing content.
+    tools_used: |
+      Google Gemini (Google AI Studio)
+      Descript
+      Canva
+    key_features: |
+      Realistic movie trailer that features real people, generated from photos
+      Video scenes created with Google Gemini from detailed, carefully refined prompts
+      Clips assembled and edited into a finished trailer in Descript
+      On-screen text rebuilt in Canva where the AI produced garbled letters
+      Built to meet a detailed list of assignment requirements
+    my_role: |
+      This was a group project, and I served as our team's chief director. I decided what each scene needed to show, wrote the prompts that told the AI what we were looking for, reviewed the results, and kept refining the prompts and source photos until the footage matched our vision.
+    challenges: |
+      The hardest part was getting video without glitches. In one scene, a text bubble pops up while a character is talking, and the AI kept filling it with a jumble of letters that made no sense.
+
+      Instead of settling for it, I fixed it myself in editing: I rebuilt the text in Canva so the message read correctly and fit naturally into the scene.
+    lessons_learned: |
+      I learned that AI video generation takes far more attempts and much more specific prompting than I expected to get exactly what I want. I also learned which kinds of photos and camera angles give the AI the best starting point and produce the most realistic results.
+    image: img/projects/google-ai-studio-media.png
+    image_alt: "Fateful Night in Foster: movie trailer made with Google AI Studio"
+    video_url: https://www.youtube.com/watch?v=qiNr-0UpFIA
+    github_url: ""
+    demo_url: ""
+
+  - slug: machine-learning
+    title: Machine Learning Project
+    display_order: 5
+    category: machine-learning
+    summary: "Four scikit-learn models that classify handwritten digits and flower species and predict home values and disease progression from real datasets."
+    description: |
+      I built two classification models and two regression models in Python, then measured how well each one performed and visualized the results.
+    business_problem: |
+      Businesses make many decisions that depend on estimating a number or sorting items into categories. Lenders, investors, and appraisers need to estimate what a property is worth, and banks still process handwritten checks and forms that have to be read accurately.
+
+      These models show how machine learning handles both kinds of problems. The housing model estimates home values from neighborhood data such as income, house age, and location, and the digit classifier reads handwritten numbers, the same kind of task as automated check processing.
+    tools_used: |
+      Python
+      scikit-learn
+      pandas
+      NumPy
+      Matplotlib
+      Seaborn
+    key_features: |
+      Handwritten digit classifier (k-nearest neighbors): 97.8% accuracy on 450 test images
+      Iris flower species classifier (k-nearest neighbors): 97.4% accuracy, only 1 of 38 test flowers misclassified
+      California housing price model (linear regression) trained on 20,640 neighborhoods: explains about 60% of the variation in home values (R² = 0.60)
+      Diabetes progression model (linear regression) using 10 health measurements per patient (R² = 0.53)
+      Train/test split to measure each model on data it had never seen
+      Confusion-matrix heatmaps and expected-vs-predicted scatter plots to show where models succeed and fail
+    my_role: |
+      My instructor provided each exercise as a set of prompts, and I wrote the code to answer them. For all four models I loaded the dataset, explored its shape and features, split it into training and test data, trained the model, measured its results, and created the charts.
+    challenges: |
+      Getting the charts to show was my biggest challenge. Each visualization depended on several packages working together (pandas to organize the results, Seaborn and Matplotlib to draw them), so a missing package or a small mistake in the plotting code meant no chart at all.
+
+      I worked through it one chart at a time, fixing my package setup and plotting code until every heatmap and scatter plot displayed correctly.
+    lessons_learned: |
+      I learned how to set up a Python environment and install the packages a data project needs. I also learned the difference between training data and test data: a model learns patterns from the training data, and the test data, which it has never seen, shows how well it will perform on new information.
+
+      Keeping the two separate is what makes a score like 97.8% accuracy meaningful instead of just a model memorizing its answers.
+    image: img/projects/machine-learning.png
+    image_alt: Scatter plot comparing expected and predicted California home values from the linear regression model
+    github_url: ""
+    demo_url: ""
+
+# Each skill is tied to a project or resume line. Confirmed by Joe in Phase 5.
+skills:
+  # AI & Automation
+  - {name: ChatGPT, category: ai, note: "Research, writing, and troubleshooting"}
+  - {name: Claude, category: ai, note: "Research, writing, and troubleshooting"}
+  - {name: Chatbase, category: ai, note: Chatbot Project}
+  - {name: n8n, category: ai, note: n8n Agent Workflow Project}
+  - {name: LangChain, category: ai, note: LangChain Agent Project}
+  - {name: OpenAI GPT-4o-mini, category: ai, note: "LangChain and n8n projects"}
+  - {name: Google Gemini / AI Studio, category: ai, note: Google AI Studio Media Project}
+  - {name: Prompt engineering, category: ai, note: "All AI projects"}
+  - {name: Multi-agent workflows, category: ai, note: n8n Agent Workflow Project}
+  # Programming & Web
+  - {name: Python, category: dev, note: "LangChain, ML, and this portfolio site"}
+  - {name: Django, category: dev, note: "This portfolio site"}
+  - {name: JavaScript, category: dev, note: "n8n code steps"}
+  - {name: REST APIs, category: dev, note: "Adzuna and Google Sheets (LangChain Project)"}
+  # Data & Analytics
+  - {name: scikit-learn, category: data, note: Machine Learning Project}
+  - {name: pandas, category: data, note: Machine Learning Project}
+  - {name: Matplotlib & Seaborn, category: data, note: Machine Learning Project}
+  - {name: Google Sheets, category: data, note: "LangChain and n8n projects"}
+  # Finance & Business
+  - {name: SEC filing analysis, category: business, note: Hodges Capital Management}
+  - {name: Investment research reports, category: business, note: Hodges Capital Management}
+  - {name: Executive presentations, category: business, note: Hodges Capital Management}
+  # Professional Skills
+  - {name: Communication, category: professional, note: "Every role, from admissions to Hodges Capital"}
+  - {name: Public speaking, category: professional, note: "Campus tours and leadership presentations"}
+  - {name: Emotional intelligence, category: professional, note: Baylor Admissions}
+  - {name: Organization, category: professional, note: "Confidential records in Baylor Admissions"}
+  - {name: Public relations, category: professional, note: "McBride Worldwide and Maastricht ambassador roles"}
+  - {name: Community engagement, category: professional, note: "Parks and Recreation Advisory Board, disc golf course"}
+  # Business Tools
+  - {name: Slate (CRM), category: tools, note: Baylor Admissions}
+  - {name: Google Forms, category: tools, note: n8n Agent Workflow Project}
+  - {name: Gmail automation, category: tools, note: n8n Agent Workflow Project}
+  - {name: Descript, category: tools, note: Google AI Studio Media Project}
+  - {name: Canva, category: tools, note: Google AI Studio Media Project}
+
+# From "Joseph Polster Resume Master.docx".
+# PRIVATE, never add here: phone, street address, references.
+experience:
+  # ---------- Education ----------
+  - kind: education
+    organization: Baylor University, Hankamer School of Business
+    role: Bachelor of Business Administration, Finance & Management Information Systems
+    location: Waco, Texas
+    dates: Expected May 2027
+    display_order: 1
+    bullets: |
+      GPA 3.98
+      Dean's List every semester: Fall 2024, Spring 2025, Fall 2025, and Spring 2026
+      Certificate in Global Business, McBride Center for International Business
+
+  - kind: education
+    organization: Maastricht University
+    role: Study Abroad Semester
+    location: Maastricht, Netherlands
+    dates: Fall 2025
+    display_order: 2
+
+  # ---------- Work experience ----------
+  - kind: work
+    organization: Baylor University
+    role: Senior Baylor Experience and Admissions Representative
+    location: Waco, Texas
+    dates: Fall 2026
+    display_order: 1
+    bullets: |
+      Led 25+ peers in multiple roles in and out of the office, solving tour-route, printing, and Slate filing issues daily.
+      Trained 7 new hires on campus tours, welcome-desk duties, office workflows, Slate, and safe shuttle operation, building a welcoming environment.
+      Maintained organized, confidential prospective-student application and campus-visit records in Slate.
+      Engaged hundreds of guests daily through tours, presentations, events, check-in, and individual support, using emotional intelligence and public speaking skills.
+
+  - kind: work
+    organization: Hodges Capital Management
+    role: Research Analyst Intern
+    dates: Summer 2026
+    display_order: 2
+    bullets: |
+      Analyzed small and mid-cap companies through SEC filings and other investment research.
+      Produced regular reports for my supervisors summarizing material company developments and investment highlights.
+      Met with sell-side analysts, CEOs, and other executives, documenting key investment insights and maintaining professionalism.
+      Co-presented healthcare AI stock recommendations to the CEO, president, and firm leadership in an end-of-term presentation, receiving compliments for my speaking abilities and thoroughness.
+
+  - kind: work
+    organization: Baylor University
+    role: Baylor Experience and Admissions Representative
+    dates: Spring 2025 & 2026
+    display_order: 3
+    bullets: |
+      Provided professional customer service via phone and email, resolving inquiries efficiently.
+      Maintained organized digital files and confidential records to support office operations.
+      Quickly learned procedures and earned certification to lead individual campus tours.
+
+  - kind: work
+    organization: Kanakuk
+    role: KampOut! Counselor
+    dates: Summer 2025
+    display_order: 4
+    bullets: |
+      Led daily activities for weekly groups of nine five-year-old campers, modeling leadership, responsibility, and enthusiasm in a fast-paced, high-energy setting.
+      Communicated with parents and staff to coordinate camper schedules, upcoming themes, required supplies, and camper preparation.
+      Resolved camper conflicts calmly through clear, age-appropriate communication, fostering a respectful environment.
+
+  - kind: work
+    organization: City of Hamilton
+    role: City Pool Manager
+    dates: Summer 2022 & 2023
+    display_order: 6
+    bullets: |
+      Directed a team of 9 lifeguards and managed scheduling, training, safety, and daily pool operations.
+      Processed approximately $150 in daily receipts and reconciled cash against attendance records, demonstrating accountability.
+      Communicated effectively with patrons, de-escalated conflicts, and coordinated after-hours pool parties for 20–80 guests.
+
+  - kind: work
+    organization: City of Hamilton
+    role: Lifeguard
+    dates: Summer 2021
+    display_order: 8
+    bullets: |
+      Collaborated with team members to monitor safety and respond to emergencies.
+      Communicated clearly with patrons to enforce rules and resolve conflicts calmly.
+      Maintained water quality and facility standards through routine checks and cleaning.
+
+  - kind: work
+    organization: Ranch Hand
+    dates: Summer 2024 (May–August)
+    display_order: 5
+    bullets: |
+      Repaired fencing and solved problems independently as issues arose on the ranch.
+      Helped rebuild a trailer, clear brush, and work cattle alongside the ranch team.
+      Built a strong work ethic through long days of demanding, hands-on physical work.
+
+  - kind: work
+    organization: Babysitter
+    dates: 2022 & 2023
+    display_order: 7
+    bullets: |
+      Provided safe, attentive care for children while parents were away.
+      Communicated with parents on schedules, routines, and updates after each visit.
+      Resolved conflicts calmly and patiently, building trust with children and families.
+
+  # ---------- Honors, leadership & activities ("Additional" on the resume) ----------
+  - kind: leadership
+    organization: Beta Gamma Sigma
+    role: Member, The International Business Honor Society
+    display_order: 1
+
+  - kind: leadership
+    organization: Hankamer School of Business
+    role: Peer Leader
+    dates: Fall 2026 & Spring 2027
+    display_order: 2
+    bullets: |
+      Mentor incoming business students and guide them through their college transition.
+
+  - kind: leadership
+    organization: Lutherans Doing Life Together
+    role: Vice President
+    dates: 2026–2027
+    display_order: 3
+
+  - kind: leadership
+    organization: Lutherans Doing Life Together
+    role: Secretary
+    dates: 2025–2026
+    display_order: 4
+
+  - kind: leadership
+    organization: Baylor Campus Visits
+    role: CUB of the Month
+    display_order: 5
+    bullets: |
+      Recognized for outstanding performance and service.
+
+  - kind: leadership
+    organization: Hometown Disc Golf Course
+    role: Course Designer
+    display_order: 6
+    bullets: |
+      Found a location and funding to create a course for my hometown.
+
+  - kind: leadership
+    organization: City of Hamilton Parks and Recreation Advisory Board
+    role: Board Member
+    dates: September 2022 – August 2024
+    display_order: 7
+
+  - kind: leadership
+    organization: McBride Worldwide
+    role: Ambassador
+    display_order: 8
+
+  - kind: leadership
+    organization: Maastricht University Center for European Studies
+    role: Ambassador
+    display_order: 9
+
+  - kind: leadership
+    organization: Campus Organizations
+    role: Active Member
+    display_order: 10
+    bullets: |
+      Club Tennis
+      Baptist Student Ministries

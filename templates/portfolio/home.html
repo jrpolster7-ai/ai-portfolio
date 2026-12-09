@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="eyebrow">Finance &amp; MIS · Baylor University</p>
+        <h1 class="display-5 fw-bold">Hi, I'm Joe Polster.</h1>
+        <p class="lead">
+          I'm a Finance and MIS student with experience in investment research,
+          university admissions, and team leadership. I turn information into clear
+          reports and presentations, and I use AI tools responsibly to improve
+          everyday workflows.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="#projects">See my projects</a>
+          <a class="btn btn-outline-primary btn-lg" href="{% url 'resume' %}">View resume</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-panel">
+          <dl class="mb-0">
+            <div class="hero-fact"><dt>Studying</dt><dd>BBA, Finance &amp; MIS, May 2027</dd></div>
+            <div class="hero-fact"><dt>Recent role</dt><dd>Research Analyst Intern, Hodges Capital Management</dd></div>
+            <div class="hero-fact"><dt>Projects</dt><dd>{{ projects|length }} AI and automation builds</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+      <div>
+        <h2 class="section-title">Projects</h2>
+        <p class="text-secondary mb-0">Each project covers the business problem, how I built it, and what I learned.</p>
+      </div>
+      <a href="{% url 'project_list' %}" class="link-arrow">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for project in projects %}
+        <div class="col">{% include "portfolio/_project_card.html" %}</div>
+      {% empty %}
+        <p class="text-secondary">No projects yet. Run <code>python manage.py seed_portfolio</code>.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+      <h2 class="section-title mb-0">Tools I've worked with</h2>
+      <a href="{% url 'skills' %}" class="link-arrow">All skills <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <ul class="tool-chips tool-chips-lg list-unstyled mb-0">
+      {% for skill in skills %}<li>{{ skill.name }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container text-center">
+    <h2 class="section-title">Let's talk</h2>
+    <p class="text-secondary">Interested in my work or have a question about a project?</p>
+    <a class="btn btn-primary" href="{% url 'contact' %}">Get in touch</a>
+  </div>
+</section>
+{% endblock %}

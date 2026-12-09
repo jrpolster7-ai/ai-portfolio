@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ message.subject }}{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'inbox' %}">Inbox</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Message</li>
+    </ol>
+  </nav>
+
+  <article class="side-card">
+    <h1 class="h4 fw-bold">{{ message.subject }}</h1>
+    <p class="text-secondary small mb-4">
+      From <strong>{{ message.name }}</strong>
+      &lt;<a href="mailto:{{ message.email }}">{{ message.email }}</a>&gt;
+      · {{ message.created_at|date:"M j, Y g:i A" }}
+    </p>
+    <div class="message-body">{{ message.message|linebreaks }}</div>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-primary" href="mailto:{{ message.email }}?subject=Re: {{ message.subject|urlencode }}">
+        <i class="bi bi-reply" aria-hidden="true"></i> Reply by email
+      </a>
+      <form method="post" action="{% url 'message_mark_unread' message.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-primary">Mark as unread</button>
+      </form>
+      <form method="post" action="{% url 'message_delete' message.pk %}"
+            onsubmit="return confirm('Delete this message? This cannot be undone.');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger">Delete</button>
+      </form>
+    </div>
+  </article>
+</div>
+{% endblock %}

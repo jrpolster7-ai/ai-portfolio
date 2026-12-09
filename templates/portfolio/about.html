@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1 class="display-6 fw-bold">About me</h1>
+    <p class="lead mb-0">Finance and Management Information Systems student at Baylor University.</p>
+  </div>
+</header>
+
+<div class="container section">
+  <div class="row g-5">
+    <div class="col-lg-8">
+      <section class="detail-section">
+        <h2><i class="bi bi-person" aria-hidden="true"></i> Who I am</h2>
+        <p>
+          I'm a Finance and Management Information Systems student with experience spanning
+          investment research, university admissions, municipal operations, and team leadership.
+          I'm skilled at analyzing information, preparing clear reports and presentations, and
+          communicating with executives and diverse audiences.
+        </p>
+        <p>
+          I bring sound judgment, initiative, and a service-oriented approach to my work, along
+          with a strong familiarity using AI tools responsibly and effectively in workplace and
+          academic settings.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h2><i class="bi bi-cpu" aria-hidden="true"></i> Why AI</h2>
+        <p>
+          I got into AI because I see the real value it can bring to a business, from saving
+          hours on routine work to helping people make better-informed decisions. AI is here
+          to stay, and I want to understand it well, not just use it.
+        </p>
+        <p>
+          My goal is to become so comfortable with AI that I can teach others in my
+          organization how to use it properly and ethically, so the whole team benefits
+          from it responsibly.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h2><i class="bi bi-compass" aria-hidden="true"></i> What I'm looking for</h2>
+        <p>
+          I'm looking for a role in <strong>project management</strong> or <strong>finance</strong>,
+          where I can combine my business training, research and presentation experience, and
+          hands-on AI skills to help a team work smarter.
+        </p>
+      </section>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{% url 'project_list' %}">See my projects</a>
+        <a class="btn btn-outline-primary" href="{% url 'resume' %}">View resume</a>
+      </div>
+    </div>
+
+    <aside class="col-lg-4">
+      <div class="side-card">
+        <h2 class="h6 side-heading">Education</h2>
+        {% for item in education %}
+          <p class="mb-1 fw-semibold">{{ item.organization }}</p>
+          <p class="text-secondary small mb-3">{{ item.role }}{% if item.dates %} · {{ item.dates }}{% endif %}</p>
+          <ul class="small ps-3">
+            {% for bullet in item.bullet_list %}<li>{{ bullet }}</li>{% endfor %}
+          </ul>
+        {% endfor %}
+
+        <h2 class="h6 side-heading mt-4">Honors &amp; leadership</h2>
+        <ul class="small ps-3 mb-0">
+          {% for item in leadership %}
+            <li>{{ item.organization }}{% if item.role %}: {{ item.role }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

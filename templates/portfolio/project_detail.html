@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static portfolio_extras %}
+
+{% block title %}{{ project.title }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'project_list' %}">Projects</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><i class="bi {{ project.category|category_icon }}" aria-hidden="true"></i> {{ project.get_category_display }}</p>
+    <h1 class="display-6 fw-bold">{{ project.title }}</h1>
+    <p class="lead mb-0">{{ project.summary|todo }}</p>
+  </div>
+</header>
+
+<div class="container section">
+  <div class="row g-5">
+    <div class="col-lg-8">
+
+      <figure class="project-visual">
+        {% if project.youtube_id %}
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ project.youtube_id }}"
+                    title="{{ project.image_alt|default:project.title }}" loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        {% elif project.has_image %}
+          <a href="{% static project.image %}" target="_blank" rel="noopener" title="Open full-size image">
+            <img class="img-fluid" src="{% static project.image %}" alt="{{ project.image_alt }}">
+          </a>
+          <figcaption class="visual-caption"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> Click the image to view it full size</figcaption>
+        {% else %}
+          <div class="visual-placeholder">
+            <i class="bi {{ project.category|category_icon }}" aria-hidden="true"></i>
+            <span class="todo-placeholder">TODO: Screenshot ({{ project.image|default:"no file set" }})</span>
+          </div>
+        {% endif %}
+      </figure>
+
+      {% if project.description %}
+      <section class="detail-section">{{ project.description|prose }}</section>
+      {% endif %}
+
+      <section class="detail-section">
+        <h2><i class="bi bi-briefcase" aria-hidden="true"></i> Business problem</h2>
+        {{ project.business_problem|prose }}
+      </section>
+
+      <section class="detail-section">
+        <h2><i class="bi bi-stars" aria-hidden="true"></i> Key features</h2>
+        <ul class="feature-list">
+          {% for feature in project.features_list %}<li>{{ feature|todo }}</li>{% endfor %}
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h2><i class="bi bi-person-workspace" aria-hidden="true"></i> My role</h2>
+        {{ project.my_role|prose }}
+      </section>
+
+      <section class="detail-section">
+        <h2><i class="bi bi-lightning" aria-hidden="true"></i> Biggest challenge</h2>
+        {{ project.challenges|prose }}
+      </section>
+
+      <section class="detail-section">
+        <h2><i class="bi bi-mortarboard" aria-hidden="true"></i> What I learned</h2>
+        {{ project.lessons_learned|prose }}
+      </section>
+    </div>
+
+    <aside class="col-lg-4">
+      <div class="side-card sticky-lg-top">
+        <h2 class="h6 side-heading">Tools used</h2>
+        <ul class="tool-chips list-unstyled">
+          {% for tool in project.tools_list %}<li>{{ tool|todo }}</li>{% endfor %}
+        </ul>
+
+        {% if project.slug == "chatbot" %}
+          <h2 class="h6 side-heading mt-4">Try it live</h2>
+          <p class="small mb-0">
+            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            Click the chat bubble in the bottom-right corner to ask the chatbot about my Fall 2026 classes.
+          </p>
+        {% endif %}
+
+        <h2 class="h6 side-heading mt-4">Links</h2>
+        {% if project.github_url or project.demo_url %}
+          <div class="d-grid gap-2">
+            {% if project.github_url %}
+              <a class="btn btn-outline-dark" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> View code on GitHub</a>
+            {% endif %}
+            {% if project.demo_url %}
+              <a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View live demo</a>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="text-secondary small mb-0">No public link for this project.</p>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+
+  <nav class="project-pager" aria-label="More projects">
+    {% if previous_project %}
+      <a href="{{ previous_project.get_absolute_url }}"><span>Previous</span>{{ previous_project.title }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if next_project %}
+      <a class="text-end" href="{{ next_project.get_absolute_url }}"><span>Next</span>{{ next_project.title }}</a>
+    {% endif %}
+  </nav>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+  {% if project.slug == "chatbot" %}{% include "portfolio/_chatbase_embed.html" %}{% endif %}
+{% endblock %}

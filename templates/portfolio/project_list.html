@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1 class="display-6 fw-bold">Projects</h1>
+    <p class="lead mb-0">AI and automation projects. Each page explains the business problem, the tools, my role, and what I learned.</p>
+  </div>
+</header>
+
+<div class="container section">
+  {% if categories|length > 1 %}
+  <nav class="filter-bar mb-4" aria-label="Filter projects by category">
+    <a href="{% url 'project_list' %}" class="btn btn-sm {% if not selected %}btn-primary{% else %}btn-outline-primary{% endif %}">All</a>
+    {% for key, label in categories %}
+      <a href="?category={{ key }}" class="btn btn-sm {% if selected == key %}btn-primary{% else %}btn-outline-primary{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for project in projects %}
+      <div class="col">{% include "portfolio/_project_card.html" %}</div>
+    {% empty %}
+      <p class="text-secondary">No projects in this category.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

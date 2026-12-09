@@ -1,0 +1,22 @@
+# Python / virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Local database and collected static files
+db.sqlite3
+staticfiles/
+
+# Secrets
+.env
+
+# Private files: never commit
+materials/
+INTERVIEW_PREP.md
+PROGRESS.md
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

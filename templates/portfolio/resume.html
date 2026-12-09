@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Resume{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+    <div>
+      <h1 class="display-6 fw-bold">Resume</h1>
+      <p class="lead mb-0">Education, work experience, and leadership.</p>
+    </div>
+    {% if resume_pdf %}
+      <a class="btn btn-primary" href="{% static resume_pdf %}" target="_blank" rel="noopener">
+        <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> Download PDF
+      </a>
+    {% else %}
+      <span class="todo-placeholder">TODO: Add web copy of resume PDF (no phone or address)</span>
+    {% endif %}
+  </div>
+</header>
+
+<div class="container section resume">
+  <div class="row g-5">
+    <div class="col-lg-8">
+      <section class="mb-5">
+        <h2 class="resume-heading">Education</h2>
+        {% for item in education %}{% include "portfolio/_experience_item.html" %}{% endfor %}
+      </section>
+      <section>
+        <h2 class="resume-heading">Experience</h2>
+        {% for item in work %}{% include "portfolio/_experience_item.html" %}{% endfor %}
+      </section>
+    </div>
+    <div class="col-lg-4">
+      <section class="side-card">
+        <h2 class="resume-heading">Honors &amp; Leadership</h2>
+        {% for item in leadership %}{% include "portfolio/_experience_item.html" %}{% endfor %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

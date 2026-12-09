@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1 class="display-6 fw-bold">Skills</h1>
+    <p class="lead mb-0">Tools and skills I have used in real projects and jobs, and where I used each one.</p>
+  </div>
+</header>
+
+<div class="container section">
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    {% regroup skills by get_category_display as skill_groups %}
+    {% for group in skill_groups %}
+      <div class="col">
+        <section class="skill-group h-100">
+          <h2 class="h5">{{ group.grouper }}</h2>
+          <ul class="list-unstyled mb-0">
+            {% for skill in group.list %}
+              <li class="skill-row">
+                <span class="skill-name">{{ skill.name }}</span>
+                {% if skill.note %}<span class="skill-note">{{ skill.note }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    {% empty %}
+      <p class="text-secondary">No skills yet. Run <code>python manage.py seed_portfolio</code>.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Inbox{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1 class="display-6 fw-bold">Inbox</h1>
+    <p class="lead mb-0">
+      Messages from the contact form.
+      {% if unread_count %}<span class="badge text-bg-primary align-middle">{{ unread_count }} unread</span>{% endif %}
+    </p>
+  </div>
+</header>
+
+<div class="container section">
+  {% if contact_messages %}
+    <div class="list-group inbox-list">
+      {% for msg in contact_messages %}
+        <a href="{% url 'message_detail' msg.pk %}" class="list-group-item list-group-item-action {% if not msg.is_read %}unread{% endif %}">
+          <div class="d-flex justify-content-between gap-3">
+            <span class="inbox-subject">
+              {% if not msg.is_read %}<span class="unread-dot" aria-label="Unread"></span>{% endif %}
+              {{ msg.subject }}
+            </span>
+            <small class="text-secondary text-nowrap">{{ msg.created_at|date:"M j, Y g:i A" }}</small>
+          </div>
+          <div class="small text-secondary">{{ msg.name }} · {{ msg.email }}</div>
+          <div class="small text-truncate">{{ msg.message }}</div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-secondary">No messages yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
