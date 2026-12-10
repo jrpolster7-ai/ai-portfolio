@@ -13,31 +13,30 @@ projects:
     title: Chatbot Project
     display_order: 1
     category: conversational-ai
-    summary: "A Chatbase chatbot trained on my Fall 2026 syllabi and course calendars that answers questions about my classes, assignments, and due dates."
+    summary: "\"Joe in a Nutshell,\" a Chatbase chatbot trained on my resume, transcript, and background that answers visitors' questions about me."
     description: ""
     business_problem: |
-      Every class has its own syllabus and calendar, so keeping track of what's due and when means digging through several long documents. It's easy to miss a deadline or misread a policy.
+      Recruiters and new contacts usually have to piece together who someone is from a resume, a transcript, and a LinkedIn profile. "Joe in a Nutshell" puts that information in one place and answers questions about my education, experience, and campus involvement in plain language, any time of day.
 
-      This chatbot puts all of that information in one place and answers in plain language. Businesses face the same problem with employee handbooks, policies, and procedures, and a chatbot trained on their own documents can give staff quick, accurate answers.
+      Businesses face the same problem with customers and new employees who need quick answers. A chatbot trained on the company's own documents can answer common questions instantly and free up staff for harder ones.
     tools_used: |
       Chatbase
-      Course syllabi and calendars (training data)
+      My resume, transcript, and background notes (training data)
     key_features: |
-      Trained on the syllabus and course calendar for each of my Fall 2026 classes
-      Answers questions about upcoming assignments, due dates, and class policies
-      Custom bot instructions that keep answers focused on my courses
-      Tested to make sure it answers only from my documents instead of making things up
+      Trained on my resume, my transcript, and short notes about my background
+      Answers questions about my education, work experience, and campus involvement
+      Branded as "Joe in a Nutshell" with a custom look
       Live chat bubble on this page so visitors can try it
     my_role: |
-      I built the chatbot on my own in Chatbase. I gathered and uploaded the syllabus and course calendar for each class, wrote the bot's instructions, and tested it with real questions about my semester.
+      I built the chatbot on my own in Chatbase. I created the bot, chose which documents to upload, and started from a draft of the bot's instructions that I edited to fit me. I also named it, styled it, and tested it with the kinds of questions a recruiter or new contact might ask.
     challenges: |
-      The hardest part was making sure the chatbot never made up information. A wrong due date is worse than no answer, because a student might trust it and miss a deadline.
+      The hardest part was getting it to answer questions about my personal life. A resume and a transcript only tell part of my story, and the bot hasn't lived my life, so it had little to go on when asked about my background.
 
-      I tested it by asking about assignments whose due dates I already knew and checking its answers against my syllabi. When it got something wrong, I updated the bot's instructions to correct it, then asked again until its answers were consistently accurate.
+      To close that gap, I wrote short notes about my history and added them to its training data, then kept testing it with personal questions to see where its answers fell short.
     lessons_learned: |
-      I learned how to build a chatbot and publish it on my own website, where it can answer people's basic questions. I also learned that a chatbot is only as reliable as the information it's given: uploading the right source documents and writing clear instructions is what keeps it from making things up.
+      I learned how to build a chatbot that answers questions easily for one specific purpose, and how to add it to a website so anyone can use it. I also saw that a chatbot only knows what you give it: the more complete its source information, the better it can answer.
     image: img/projects/chatbot.png
-    image_alt: Screenshot of the Chatbase chatbot answering a question about upcoming assignments
+    image_alt: "Screenshot of the Joe in a Nutshell chatbot answering whether Joe is involved on Baylor's campus"
     github_url: ""
     demo_url: ""
 

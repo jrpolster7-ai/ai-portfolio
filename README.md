@@ -10,7 +10,7 @@ A Django website that showcases the AI and automation projects I built as a Fina
 
 | Project | What it does | Tools |
 |---|---|---|
-| **Chatbot** | Answers questions about my Fall 2026 classes, assignments, and due dates, trained on my syllabi | Chatbase |
+| **Chatbot** | "Joe in a Nutshell": answers questions about me, trained on my resume, transcript, and background | Chatbase |
 | **n8n Agent Workflow** | Four AI agents turn a handyman company's customer requests into itemized estimates with proposed appointment times, then email the customer | n8n, OpenAI, Google Sheets, Gmail, JavaScript |
 | **LangChain Agent** | A chat agent that searches live job listings and saves new results to a Google Sheet | Python, LangChain, OpenAI, Adzuna API, Google Sheets API |
 | **Google AI Studio Media** | A realistic AI-generated movie trailer (group project; I was chief director) | Google Gemini, Descript, Canva |
@@ -32,7 +32,7 @@ Each project has its own page with the business problem, tools, key features, my
 
 - **Backend:** Python 3.13, Django 5.2 (LTS)
 - **Frontend:** Django templates, Bootstrap 5, Bootstrap Icons
-- **Database:** SQLite locally, PostgreSQL in production (selected through `DATABASE_URL`)
+- **Database:** SQLite. The database is rebuilt from `content/portfolio.yaml` on every deploy. PostgreSQL is supported by setting `DATABASE_URL`
 - **Production:** Gunicorn, WhiteNoise for static files, hosted on Render
 
 ## How it's organized
@@ -78,6 +78,10 @@ Settings come from environment variables, so no secrets are stored in the code.
 | `SECRET_KEY` | Django secret key (required in production) |
 | `DEBUG` | `True` or `False`. Defaults to `False` on Render, `True` locally |
 | `DATABASE_URL` | PostgreSQL connection string. If it's missing, SQLite is used |
+
+## Deployment (Render)
+
+`render.yaml` defines the web service and `build.sh` runs on every deploy: it installs packages, collects static files, creates the database, loads the content, and creates the staff login from the `DJANGO_SUPERUSER_*` environment variables. On Render's free plan the disk is temporary, so contact messages sent on the live site are cleared when the site redeploys or restarts.
 
 In production the site redirects to HTTPS, uses secure cookies, sends HSTS headers, and passes Django's `check --deploy`.
 
