@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Render runs this on every deploy.
-# The SQLite database is rebuilt from scratch each time, so the site content
-# always matches content/portfolio.yaml. Contact messages sent through the
-# live site are lost on each redeploy or restart (free plan has no disk).
+# The database is Render Postgres (DATABASE_URL comes from render.yaml).
+# seed_portfolio updates the content to match content/portfolio.yaml;
+# contact messages and logins are kept.
 set -o errexit
 
 pip install -r requirements.txt

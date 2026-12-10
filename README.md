@@ -32,7 +32,7 @@ Each project has its own page with the business problem, tools, key features, my
 
 - **Backend:** Python 3.13, Django 5.2 (LTS)
 - **Frontend:** Django templates, Bootstrap 5, Bootstrap Icons
-- **Database:** SQLite. The database is rebuilt from `content/portfolio.yaml` on every deploy. PostgreSQL is supported by setting `DATABASE_URL`
+- **Database:** PostgreSQL on Render (selected through `DATABASE_URL`), SQLite for local development
 - **Production:** Gunicorn, WhiteNoise for static files, hosted on Render
 
 ## How it's organized
@@ -81,7 +81,7 @@ Settings come from environment variables, so no secrets are stored in the code.
 
 ## Deployment (Render)
 
-`render.yaml` defines the web service and `build.sh` runs on every deploy: it installs packages, collects static files, creates the database, loads the content, and creates the staff login from the `DJANGO_SUPERUSER_*` environment variables. On Render's free plan the disk is temporary, so contact messages sent on the live site are cleared when the site redeploys or restarts.
+`render.yaml` defines a PostgreSQL database and the web service, and connects them through `DATABASE_URL`. `build.sh` runs on every deploy: it installs packages, collects static files, applies migrations, loads the content, and creates the staff login from the `DJANGO_SUPERUSER_*` environment variables. Contact messages are stored in PostgreSQL, so they survive redeploys.
 
 In production the site redirects to HTTPS, uses secure cookies, sends HSTS headers, and passes Django's `check --deploy`.
 

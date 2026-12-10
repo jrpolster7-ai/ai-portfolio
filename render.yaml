@@ -1,4 +1,11 @@
-# Render Blueprint: creates the web service with these settings.
+# Render Blueprint: creates the Postgres database and the web service.
+databases:
+  - name: ai-portfolio-db
+    plan: free
+    databaseName: ai_portfolio
+    user: ai_portfolio
+    ipAllowList: []  # only the web service can connect, not the public internet
+
 services:
   - type: web
     name: joe-polster-ai-portfolio
@@ -9,6 +16,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.17
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-portfolio-db
+          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: WEB_CONCURRENCY
