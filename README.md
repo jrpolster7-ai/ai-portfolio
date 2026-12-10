@@ -2,7 +2,7 @@
 
 A Django website that showcases the AI and automation projects I built as a Finance and Management Information Systems student at Baylor University.
 
-**Live site:** https://joe-polster-ai-portfolio.onrender.com
+**Live site:** https://joe-polster-ai-portfolio-r2n9.onrender.com
 
 ![Machine learning project visual](static/img/projects/machine-learning.png)
 
