@@ -115,10 +115,11 @@ class SeededContentTests(TestCase):
         urls = [reverse(n) for n in ["home", "about", "project_list", "skills", "resume", "contact"]]
         return urls + [p.get_absolute_url() for p in Project.objects.all()]
 
-    def test_five_required_projects_are_loaded(self):
+    def test_all_projects_are_loaded(self):
         self.assertEqual(
             set(Project.objects.values_list("slug", flat=True)),
-            {"chatbot", "n8n-agent-workflow", "langchain-agent", "google-ai-studio-media", "machine-learning"},
+            {"chatbot", "n8n-agent-workflow", "langchain-agent", "google-ai-studio-media", "machine-learning",
+             "pickleball"},
         )
 
     def test_every_project_page_has_all_required_sections(self):

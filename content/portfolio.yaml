@@ -193,6 +193,48 @@ projects:
     github_url: ""
     demo_url: ""
 
+  - slug: pickleball
+    title: Pickleball Tournament Project
+    display_order: 6
+    category: web-development
+    summary: "\"Dinkology,\" a live web app that organizes pickleball tournaments for the Waco Regional Tennis and Fitness Center, from sign-up to the final bracket."
+    description: ""
+    business_problem: |
+      The Waco Regional Tennis and Fitness Center runs pickleball tournaments, and every event means signing up players, building a fair schedule, sharing courts, recording scores, and setting up a bracket.
+
+      The center's pickleball director visited my class to explain what they wanted from a tournament tool. Dinkology handles those steps in one website, so organizers can set up each event their way and players can see where and when they play.
+    tools_used: |
+      Claude Code
+      Python
+      Django
+      PostgreSQL
+      HTMX
+      Tailwind CSS
+      Render
+    key_features: |
+      Builds round robin schedules across up to 8 courts, then single or double elimination brackets
+      Organizers choose the number of matches, games per match, points to win, win-by-two rule, and more
+      Players join with a code or QR code, see their schedule, and enter their own scores
+      Spectators follow results with their own code, no account needed
+      Supports men's, women's, mixed, and scramble events at three skill levels
+      Automated tests check scheduling, scoring, standings, and brackets
+    my_role: |
+      I built this project on my own by "vibe coding" with Claude Code: I described what the app needed to do, Claude Code wrote the code, and I checked the results. I listened to the pickleball director, asked questions to learn what they wanted from tournaments, and turned the answers into requirements for the app.
+
+      It was a class assignment built around a real organization's needs.
+    challenges: |
+      The hardest part was making the website meet all of the specific requirements I learned about by asking the director questions.
+
+      I solved it by continually checking the website itself. I made sure I could set the number of matches for each player and for the whole tournament, choose the win condition, choose the number of games in a match, and more.
+    lessons_learned: |
+      I learned that when you work with a real client, you have to ask as many questions as you can think of. If you don't ask enough, you can't be sure the project will do what they're looking for.
+
+      I also learned to listen actively: taking in each answer while thinking through what it means, so I can ask the next good question.
+    image: img/projects/pickleball.png
+    image_alt: Screenshot of the Dinkology organizer page listing two pickleball events beside a quick-create form
+    github_url: ""
+    demo_url: https://pickleball-ey9z.onrender.com/
+
 # Each skill is tied to a project or resume line. Confirmed by Joe in Phase 5.
 skills:
   # AI & Automation

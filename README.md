@@ -15,6 +15,7 @@ A Django website that showcases the AI and automation projects I built as a Fina
 | **LangChain Agent** | A chat agent that searches live job listings and saves new results to a Google Sheet | Python, LangChain, OpenAI, Adzuna API, Google Sheets API |
 | **Google AI Studio Media** | A realistic AI-generated movie trailer (group project; I was chief director) | Google Gemini, Descript, Canva |
 | **Machine Learning** | Two classification and two regression models, including a California housing price model | scikit-learn, pandas, Matplotlib, Seaborn |
+| **Pickleball Tournament** | "Dinkology": organizes tournaments for the Waco Regional Tennis and Fitness Center, from sign-up to the final bracket | Claude Code, Django, PostgreSQL, HTMX, Tailwind CSS |
 
 Each project has its own page with the business problem, tools, key features, my role, my biggest challenge, what I learned, a screenshot or video, and links.
 
