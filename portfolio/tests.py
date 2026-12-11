@@ -166,6 +166,15 @@ class SeededContentTests(TestCase):
                 self.assertTrue(image["alt"])
                 self.assertContains(response, image["file"])
 
+    def test_trailer_and_chatbot_pages_point_to_their_demos(self):
+        trailer = Project.objects.get(slug="google-ai-studio-media")
+        response = self.client.get(trailer.get_absolute_url())
+        self.assertContains(response, f'href="{trailer.video_url}"')
+        self.assertNotContains(response, "No public link")
+        response = self.client.get(reverse("project_detail", args=["chatbot"]))
+        self.assertContains(response, "The live demo is the chat bubble")
+        self.assertNotContains(response, "No public link")
+
     def test_chatbot_widget_once_on_every_page(self):
         widget = "www.chatbase.co/embed.min.js"
         for url in self.all_page_urls() + [reverse("login")]:

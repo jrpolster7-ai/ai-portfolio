@@ -117,7 +117,7 @@
         {% endif %}
 
         <h2 class="h6 side-heading mt-4">Links</h2>
-        {% if project.github_url or project.demo_url %}
+        {% if project.github_url or project.demo_url or project.youtube_id %}
           <div class="d-grid gap-2">
             {% if project.github_url %}
               <a class="btn btn-outline-dark" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> View code on GitHub</a>
@@ -125,7 +125,12 @@
             {% if project.demo_url %}
               <a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View live demo</a>
             {% endif %}
+            {% if project.youtube_id %}
+              <a class="btn btn-primary" href="{{ project.video_url }}" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Watch on YouTube</a>
+            {% endif %}
           </div>
+        {% elif project.slug == "chatbot" %}
+          <p class="small mb-0">The live demo is the chat bubble on this page.</p>
         {% else %}
           <p class="text-secondary small mb-0">No public link for this project.</p>
         {% endif %}
