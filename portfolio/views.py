@@ -26,7 +26,11 @@ def home(request):
 def about(request):
     context = {
         "education": Experience.objects.filter(kind="education"),
-        "leadership": Experience.objects.filter(kind="leadership"),
+        # Only titles show here, so "Campus Organizations" would be too vague.
+        # The Resume page still lists it with the specific clubs.
+        "leadership": Experience.objects.filter(kind="leadership").exclude(
+            organization="Campus Organizations"
+        ),
     }
     return render(request, "portfolio/about.html", context)
 

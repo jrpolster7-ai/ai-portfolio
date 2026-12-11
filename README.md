@@ -27,7 +27,7 @@ Each project has its own page with the business problem, tools, key features, my
 - **Authentication:** a login-protected, staff-only inbox for reading, marking, and deleting contact messages.
 - **Live demos:** the chatbot can be opened from any page, and the trailer plays in the page.
 - **Responsive design:** Bootstrap 5, checked on phone and desktop layouts.
-- **Tested:** 23 automated tests cover every page, the contact form, inbox access rules, and the content itself.
+- **Tested:** 24 automated tests cover every page, the contact form, inbox access rules, and the content itself.
 
 ## Tech stack
 

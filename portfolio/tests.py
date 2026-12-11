@@ -175,6 +175,10 @@ class SeededContentTests(TestCase):
         self.assertContains(response, "The live demo is the chat bubble")
         self.assertNotContains(response, "No public link")
 
+    def test_campus_organizations_only_on_resume(self):
+        self.assertNotContains(self.client.get(reverse("about")), "Campus Organizations")
+        self.assertContains(self.client.get(reverse("resume")), "Club Tennis")
+
     def test_chatbot_widget_once_on_every_page(self):
         widget = "www.chatbase.co/embed.min.js"
         for url in self.all_page_urls() + [reverse("login")]:
