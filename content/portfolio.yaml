@@ -143,6 +143,8 @@ projects:
       An original thriller concept with its own characters, setting, hook, and visual style
     my_role: |
       This was a group project, and I served as our team's chief director. I decided what each scene needed to show, wrote the prompts that told the AI what we were looking for, reviewed the results, and kept refining the prompts and source photos until the footage matched our vision.
+
+      For the movie posters, I took the pictures and helped write the prompts.
     challenges: |
       The hardest part was getting video without glitches. In one scene, a text bubble pops up while a character is talking, and the AI kept filling it with a jumble of letters that made no sense.
 
@@ -168,7 +170,7 @@ projects:
       - heading: The movie posters
         icon: bi-images
         text: |
-          We made three posters for the movie, each with a different job. Click a poster to view it larger.
+          We made three posters for the movie with Google Gemini, each with a different job. Click a poster to view it larger.
         images:
           - file: img/projects/movie/poster-hero.jpg
             caption: "Hero poster: introduces the main characters"
