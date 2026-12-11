@@ -341,3 +341,21 @@
 
 /* Room below the footer links so the floating chat bubble never covers them. */
 .site-footer { padding-bottom: 5.5rem; }
+
+/* ---------- Extra project sections (facts and image gallery) ---------- */
+.fact-list { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.25rem; margin: 0; }
+.fact-list dt { font-weight: 600; }
+.fact-list dd { margin: 0; }
+.project-gallery figure { margin-bottom: 0; }
+.project-gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 5;
+  object-fit: contain;
+  background: #0b0f14;
+  border-radius: .5rem;
+}
+.project-gallery figcaption { margin-top: .5rem; font-size: .875rem; color: #6c757d; }
+@media (max-width: 575.98px) {
+  .fact-list { grid-template-columns: 1fr; gap: .1rem; }
+  .fact-list dd { margin-bottom: .75rem; }
+}

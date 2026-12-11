@@ -36,6 +36,7 @@ class Command(BaseCommand):
             slug = item.pop("slug")
             for field in ("description", "image", "image_alt", "video_url", "github_url", "demo_url"):
                 item.setdefault(field, "")
+            item.setdefault("extra_sections", [])
             Project.objects.update_or_create(slug=slug, defaults=item)
             project_slugs.append(slug)
         Project.objects.exclude(slug__in=project_slugs).delete()

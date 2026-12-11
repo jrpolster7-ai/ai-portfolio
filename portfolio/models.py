@@ -42,6 +42,11 @@ class Project(models.Model):
         blank=True,
         help_text="YouTube link, e.g. https://www.youtube.com/watch?v=VIDEO_ID. Shown in place of the screenshot.",
     )
+    extra_sections = models.JSONField(
+        default=list,
+        blank=True,
+        help_text="Optional extra page sections: a list of {heading, icon, text, facts, images}.",
+    )
     github_url = models.URLField(blank=True)
     demo_url = models.URLField(blank=True)
     display_order = models.PositiveIntegerField(default=0)

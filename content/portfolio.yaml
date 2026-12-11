@@ -123,7 +123,7 @@ projects:
     title: Google AI Studio Media Project
     display_order: 4
     category: generative-media
-    summary: "\"Fateful Night in Foster,\" a realistic AI-generated movie trailer featuring real people, created as a group project with Google Gemini and edited in Descript and Canva."
+    summary: "\"Fateful Night in Foster,\" a realistic AI-generated movie trailer featuring real people, created as a group project with Google Gemini and edited in Descript and Canva, with a set of matching movie posters."
     description: ""
     business_problem: |
       Video is one of the most effective ways to market a product or tell a story, but filming a professional trailer or ad usually takes actors, locations, equipment, and an editing team.
@@ -139,6 +139,8 @@ projects:
       Clips assembled and edited into a finished trailer in Descript
       On-screen text rebuilt in Canva where the AI produced garbled letters
       Built to meet a detailed list of assignment requirements
+      Three movie posters (hero, world, and mystery) that each sell the story a different way
+      An original thriller concept with its own characters, setting, hook, and visual style
     my_role: |
       This was a group project, and I served as our team's chief director. I decided what each scene needed to show, wrote the prompts that told the AI what we were looking for, reviewed the results, and kept refining the prompts and source photos until the footage matched our vision.
     challenges: |
@@ -150,6 +152,44 @@ projects:
     image: img/projects/google-ai-studio-media.png
     image_alt: "Fateful Night in Foster: movie trailer made with Google AI Studio"
     video_url: https://www.youtube.com/watch?v=qiNr-0UpFIA
+    extra_sections:
+      - heading: The movie concept
+        icon: bi-film
+        text: |
+          Before making any visuals, our team planned the movie itself, so the posters and the trailer would all tell the same story.
+        facts:
+          - {label: Genre, value: Thriller}
+          - {label: Premise, value: "Three college students stay too late studying when AI takes control of the building. As they struggle to escape, they find each other and bond."}
+          - {label: Hook, value: "You can study for everything else, but if you stay too long, you will pay the price."}
+          - {label: Setting, value: "Foster, 2 a.m."}
+          - {label: Characters, value: "A finance student studying for an exam the next day, a pre-med student trying a new study spot, and an accounting student working on a project"}
+          - {label: Audience, value: College and graduate students}
+          - {label: Visual style, value: "Hyper-saturated and stylized, with bold, almost surreal colors meant to unsettle the viewer"}
+      - heading: The movie posters
+        icon: bi-images
+        text: |
+          We made three posters for the movie, each with a different job. Click a poster to view it larger.
+        images:
+          - file: img/projects/movie/poster-hero.jpg
+            caption: "Hero poster: introduces the main characters"
+            alt: "Fateful Night in Foster poster: three frightened students in a hallway lit blue, green, and red, with a glowing red eye on a screen and the tagline Studying couldn't prepare you for this"
+          - file: img/projects/movie/poster-world.jpg
+            caption: "World poster: shows the setting, Foster late at night"
+            alt: "Fateful Night in Foster poster: a student studies alone by lamplight in a dark, empty building"
+          - file: img/projects/movie/poster-mystery.jpg
+            caption: "Mystery poster: raises questions without giving the story away"
+            alt: "A student stares at a red laptop warning that reads Structural collapse in progress, time remaining 01:59:59, all exits sealed"
+      - heading: Becoming the actors
+        icon: bi-person-video3
+        text: |
+          The assignment also made us the actors. These images place each of the three characters in the movie's world, with the same eerie lighting and empty classrooms.
+        images:
+          - file: img/projects/movie/cast-1.jpg
+            alt: "A frightened student in a pink top holds a laptop glowing red in a dark classroom"
+          - file: img/projects/movie/cast-2.jpg
+            alt: "A student at a desk looks back over his shoulder, lit red by his laptop, in a dark classroom"
+          - file: img/projects/movie/cast-3.jpg
+            alt: "A shocked student in a red shirt holds a laptop as hand-shaped shadows reach across the floor"
     github_url: ""
     demo_url: ""
 

@@ -13,7 +13,7 @@ A Django website that showcases the AI and automation projects I built as a Fina
 | **Chatbot** | "Joe in a Nutshell": answers questions about me, trained on my resume, transcript, and background | Chatbase |
 | **n8n Agent Workflow** | Four AI agents turn a handyman company's customer requests into itemized estimates with proposed appointment times, then email the customer | n8n, OpenAI, Google Sheets, Gmail, JavaScript |
 | **LangChain Agent** | A chat agent that searches live job listings and saves new results to a Google Sheet | Python, LangChain, OpenAI, Adzuna API, Google Sheets API |
-| **Google AI Studio Media** | A realistic AI-generated movie trailer (group project; I was chief director) | Google Gemini, Descript, Canva |
+| **Google AI Studio Media** | A realistic AI-generated movie trailer with matching posters (group project; I was chief director) | Google Gemini, Descript, Canva |
 | **Machine Learning** | Two classification and two regression models, including a California housing price model | scikit-learn, pandas, Matplotlib, Seaborn |
 | **Pickleball Tournament** | "Dinkology": organizes tournaments for the Waco Regional Tennis and Fitness Center, from sign-up to the final bracket | Claude Code, Django, PostgreSQL, HTMX, Tailwind CSS |
 
@@ -27,7 +27,7 @@ Each project has its own page with the business problem, tools, key features, my
 - **Authentication:** a login-protected, staff-only inbox for reading, marking, and deleting contact messages.
 - **Live demos:** the chatbot can be opened from any page, and the trailer plays in the page.
 - **Responsive design:** Bootstrap 5, checked on phone and desktop layouts.
-- **Tested:** 21 automated tests cover every page, the contact form, inbox access rules, and the content itself.
+- **Tested:** 22 automated tests cover every page, the contact form, inbox access rules, and the content itself.
 
 ## Tech stack
 

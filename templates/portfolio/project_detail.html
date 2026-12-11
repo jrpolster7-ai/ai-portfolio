@@ -21,7 +21,7 @@
 </header>
 
 <div class="container section">
-  <div class="row g-5">
+  <div class="row gy-5 gx-lg-5">
     <div class="col-lg-8">
 
       <figure class="project-visual">
@@ -60,6 +60,30 @@
           {% for feature in project.features_list %}<li>{{ feature|todo }}</li>{% endfor %}
         </ul>
       </section>
+
+      {% for section in project.extra_sections %}
+      <section class="detail-section">
+        <h2><i class="bi {{ section.icon|default:'bi-plus-circle' }}" aria-hidden="true"></i> {{ section.heading }}</h2>
+        {% if section.text %}{{ section.text|prose }}{% endif %}
+        {% if section.facts %}
+        <dl class="fact-list">
+          {% for fact in section.facts %}<dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd>{% endfor %}
+        </dl>
+        {% endif %}
+        {% if section.images %}
+        <div class="row row-cols-2 row-cols-md-3 g-3 project-gallery">
+          {% for image in section.images %}
+          <figure class="col">
+            <a href="{% static image.file %}" target="_blank" rel="noopener" title="Open full-size image">
+              <img src="{% static image.file %}" alt="{{ image.alt }}" loading="lazy">
+            </a>
+            {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+      {% endfor %}
 
       <section class="detail-section">
         <h2><i class="bi bi-person-workspace" aria-hidden="true"></i> My role</h2>

@@ -3,6 +3,7 @@ from io import StringIO
 
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.contrib.staticfiles import finders
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -153,6 +154,17 @@ class SeededContentTests(TestCase):
         response = self.client.get(reverse("contact"))
         self.assertContains(response, settings.SITE_CONTACT["email"])
         self.assertContains(response, settings.SITE_CONTACT["linkedin"])
+
+    def test_extra_sections_show_with_working_images(self):
+        project = Project.objects.get(slug="google-ai-studio-media")
+        response = self.client.get(project.get_absolute_url())
+        self.assertEqual(len(project.extra_sections), 3)
+        for section in project.extra_sections:
+            self.assertContains(response, section["heading"])
+            for image in section.get("images", []):
+                self.assertIsNotNone(finders.find(image["file"]), image["file"])
+                self.assertTrue(image["alt"])
+                self.assertContains(response, image["file"])
 
     def test_chatbot_widget_once_on_every_page(self):
         widget = "www.chatbase.co/embed.min.js"
