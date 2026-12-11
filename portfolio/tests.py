@@ -154,11 +154,11 @@ class SeededContentTests(TestCase):
         self.assertContains(response, settings.SITE_CONTACT["email"])
         self.assertContains(response, settings.SITE_CONTACT["linkedin"])
 
-    def test_chatbot_widget_only_on_chatbot_page(self):
+    def test_chatbot_widget_once_on_every_page(self):
         widget = "www.chatbase.co/embed.min.js"
-        self.assertContains(self.client.get(reverse("project_detail", args=["chatbot"])), widget)
-        for url in [reverse("home"), reverse("project_detail", args=["machine-learning"])]:
-            self.assertNotContains(self.client.get(url), widget)
+        for url in self.all_page_urls() + [reverse("login")]:
+            with self.subTest(url=url):
+                self.assertContains(self.client.get(url), widget, count=1)
 
     def test_resume_page_links_to_pdf(self):
         self.assertContains(self.client.get(reverse("resume")), "Joe_Polster_Resume.pdf")

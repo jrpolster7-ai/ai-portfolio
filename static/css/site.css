@@ -338,3 +338,6 @@
   padding: 1.5rem 0;
   font-size: .875rem;
 }
+
+/* Room below the footer links so the floating chat bubble never covers them. */
+.site-footer { padding-bottom: 5.5rem; }

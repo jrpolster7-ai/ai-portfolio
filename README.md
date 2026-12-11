@@ -25,7 +25,7 @@ Each project has its own page with the business problem, tools, key features, my
 - **Database-driven content:** projects, skills, and resume entries are Django models, loaded from one YAML file.
 - **Contact form:** messages are validated and saved to the database. A hidden "honeypot" field quietly discards simple spam bots.
 - **Authentication:** a login-protected, staff-only inbox for reading, marking, and deleting contact messages.
-- **Live demos:** the chatbot can be tried on its project page, and the trailer plays in the page.
+- **Live demos:** the chatbot can be opened from any page, and the trailer plays in the page.
 - **Responsive design:** Bootstrap 5, checked on phone and desktop layouts.
 - **Tested:** 21 automated tests cover every page, the contact form, inbox access rules, and the content itself.
 

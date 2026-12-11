@@ -26,7 +26,7 @@ projects:
       Trained on my resume, my transcript, and short notes about my background
       Answers questions about my education, work experience, and campus involvement
       Branded as "Joe in a Nutshell" with a custom look
-      Live chat bubble on this page so visitors can try it
+      Live chat bubble on every page of this website so visitors can ask questions anywhere
     my_role: |
       I built the chatbot on my own in Chatbase. I created the bot, chose which documents to upload, and started from a draft of the bot's instructions that I edited to fit me. I also named it, styled it, and tested it with the kinds of questions a recruiter or new contact might ask.
     challenges: |
